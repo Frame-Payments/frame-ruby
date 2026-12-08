@@ -1,0 +1,12 @@
+{
+  "id": "bl_1234567890abcdef",
+  "object": "bank_link",
+  "account_id": "acct_1234567890abcdef",
+  "payment_method_id": null,
+  "status": "pending",
+  "institution_name": "Chase",
+  "last_four": "6789",
+  "created": 1745107200,
+  "updated": 1745107200,
+  "livemode": false
+}
