@@ -8,6 +8,8 @@ module Frame
 
     OBJECT_NAME = "payment_method"
 
+    DEPRECATED_METHODS = %i[connect_plaid].freeze
+
     def self.object_name
       OBJECT_NAME
     end
@@ -85,6 +87,7 @@ module Frame
       )
     end
 
+    # @deprecated Prefer Frame::BankLink.create after a bank_link_session. Removed at v2.
     def self.connect_plaid(params = {}, opts = {})
       request_object(
         :post,

@@ -169,6 +169,39 @@ class TestAccount < Minitest::Test
     assert_requested :get, "#{Frame.api_base}/v1/accounts/#{account_id}/plaid_link_token", times: 1
   end
 
+  def test_bank_link_session
+    account_id = "acct_1234567890abcdef"
+
+    stub_api_request(
+      :get,
+      "/v1/accounts/#{account_id}/bank_link_session",
+      "bank_link_session.json"
+    )
+
+    result = Frame::Account.bank_link_session(account_id)
+    assert_equal "session-token", result.session_token
+    assert_equal "connector-1", result.connector_id
+    assert_equal 1721010605, result.expires_at
+    assert_nil result.connection_id
+    assert_requested :get, "#{Frame.api_base}/v1/accounts/#{account_id}/bank_link_session", times: 1
+  end
+
+  def test_bank_link_session_reconnect
+    account_id = "acct_1234567890abcdef"
+
+    stub_api_request(
+      :get,
+      "/v1/accounts/#{account_id}/bank_link_session",
+      "bank_link_session.json",
+      request_params: {bank_link: "bl_123"}
+    )
+
+    Frame::Account.bank_link_session(account_id, {bank_link: "bl_123"})
+    assert_requested :get, "#{Frame.api_base}/v1/accounts/#{account_id}/bank_link_session",
+      query: {bank_link: "bl_123"},
+      times: 1
+  end
+
   def test_payment_methods
     account_id = "acct_1234567890abcdef"
 

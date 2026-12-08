@@ -12,7 +12,7 @@ module Frame
       OBJECT_NAME
     end
 
-    DEPRECATED_METHODS = %i[geo_compliance].freeze
+    DEPRECATED_METHODS = %i[geo_compliance plaid_link_token].freeze
 
     def self.create(params = {}, opts = {})
       request_object(:post, "/v1/accounts", params, opts)
@@ -42,6 +42,18 @@ module Frame
       request_object(:get, "/v1/accounts/#{CGI.escape(id)}/payment_methods", {}, opts)
     end
 
+    # Creates a bank-link session for the Quiltt Connector.
+    # Pass `bank_link:` to reconnect an existing bank link.
+    def self.bank_link_session(id, params = {}, opts = {})
+      request_object(
+        :get,
+        "/v1/accounts/#{CGI.escape(id)}/bank_link_session",
+        params,
+        opts
+      )
+    end
+
+    # @deprecated Prefer {bank_link_session}. Removed at v2.
     def self.plaid_link_token(id, opts = {})
       request_object(:get, "/v1/accounts/#{CGI.escape(id)}/plaid_link_token", {}, opts)
     end

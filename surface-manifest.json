@@ -6,6 +6,10 @@
       "class": "Account",
       "methods": [
         {
+          "name": "bank_link_session",
+          "deprecated": false
+        },
+        {
           "name": "confirm_kyc_prefill",
           "deprecated": false
         },
@@ -39,7 +43,7 @@
         },
         {
           "name": "plaid_link_token",
-          "deprecated": false
+          "deprecated": true
         },
         {
           "name": "restrict",
@@ -69,6 +73,19 @@
     },
     "bankAccounts": {
       "class": "BankAccount",
+      "methods": [
+        {
+          "name": "create",
+          "deprecated": false
+        },
+        {
+          "name": "retrieve",
+          "deprecated": false
+        }
+      ]
+    },
+    "bankLinks": {
+      "class": "BankLink",
       "methods": [
         {
           "name": "create",
@@ -579,7 +596,7 @@
         },
         {
           "name": "connect_plaid",
-          "deprecated": false
+          "deprecated": true
         },
         {
           "name": "create",
